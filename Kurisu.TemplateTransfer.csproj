@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <AppendTargetFrameworkToIntermediateOutputPath>false</AppendTargetFrameworkToIntermediateOutputPath>
+
+    <Configurations>Debug;Release</Configurations>
+    <!-- false: Articy.MDK 2.4.1 pulls System.Drawing.Common and friends in transitively; articy ships its own
+         copies, so the plugin must not carry second ones into its process. -->
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <UseWPF>true</UseWPF>
+    <Nullable>disable</Nullable>
+
+    <!-- Keep in step with PluginManifest.xml. articy reuses an already-loaded assembly with the same
+         identity, so an update installed without a restart kept running the old code under the new
+         manifest (0.1.0 -> 0.1.1, 2026-11-23). A distinct version at least makes that visible. -->
+    <Version>0.3.4</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Articy.MDK" Version="2.4.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="PluginTexts.Generated.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>PluginTexts.tpk</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="PluginManifest.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="PluginTexts.tpk">
+      <Generator>BuildTextConsts</Generator>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <LastGenOutput>PluginTexts.Generated.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+</Project>

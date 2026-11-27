@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<PluginManifest Type="MacroPlugin" >
+	<Name>Kurisu.TemplateTransfer</Name>
+	<Title>Template Design Transfer</Title>
+	<Version>0.3.4</Version>
+	<MinimumArticyVersion>4.4</MinimumArticyVersion>
+	<Developer>Christos Nasioutzikis</Developer>
+	<Description>Copies Template Design (features, property definitions and object templates) from one articy:draft X project into another through a JSON file. Export in the source project, import in the target.</Description>
+	<IconFile>Resources\Icon.png</IconFile>
+	<Tags>Templates, Features, Template Design, Project Setup</Tags>
+	<ReleaseNotes>
+    <![CDATA[V0.1.0- Probe build. "Dump Template Design (read only)" writes every Template Design object's raw properties to a text file without opening any blueprint. "Export Template Design..." reads features, property definitions and templates through modify blueprints that are never applied, and writes them to JSON. Used to check whether reading through an unapplied blueprint leaves the project marked as changed. No import yet.]]>
+    <![CDATA[V0.1.1- Fix: the dump crashed articy on objects without children, because articy returns null rather than an empty child list for them. Every command now also reports its own failures in a message box, since articy closes the whole application when an exception escapes a plugin command.]]>
+    <![CDATA[V0.2.0- "Import Template Design..." added. Reads an export file, previews every item as Create / Add to / Already matches / Conflict with a checkbox each, and applies the ticked ones: creates missing features (properties, grid positions, dropdown entries, strip rules), creates missing templates, adds missing properties to existing features and missing features to existing templates, and creates missing global variables. Matching is by technical name; nothing is deleted, renamed or overwritten. Display names are written in the target's main language. Languages are reported but not changed. Writes an import log beside the file. Export fixes: a template's object type is read from the template itself (the modify blueprint reported InvalidObjectReference), and variable sets are named by their scripting name.]]>
+    <![CDATA[V0.3.0- Languages in the import preview. Each source language this project lacks gets an opt-in row (unticked by default) that adds it empty; existing languages and the main language are never changed. When the main languages differ, the preview samples up to 200 dialogue lines and, if this project's main-language text is written in the source main language's script (for example Greek text stored under English), advises relabelling that language in articy's Localization view (wrench > Predefined), which keeps all text. The API cannot relabel a language, so the plugin advises rather than doing it. Languages only in this project are listed and kept.]]>
+    <![CDATA[V0.3.1- Localization settings. The export records, for every built-in text property of every object type, whether it is localized and has voice-over; the import offers one row per difference, plus rows for feature properties present in both projects whose localized or voice-over flags differ. Rows that turn a flag off start unticked, since that may discard stored translations or recordings. Languages are no longer added by the import (adding one first would block relabelling an existing language afterwards); the relabel advice stays. Built against Articy.MDK 2.4.1, which matches articy 4.4: 2.0.0 declared an AddLanguage overload the app does not have, which failed at run time. Minimum articy version is now 4.4.]]>
+    <![CDATA[V0.3.2- Menu and icon. Commands now sit under "Firecrest Roost: Template Transfer" instead of "Kurisu > Template Transfer" (articy never merges submenus across plugins, so a shared root showed up once per plugin). The plugin uses the Firecrest Roost bird as its icon. The package no longer carries System.Drawing.Common, Microsoft.Win32.SystemEvents and System.Private.Windows.Core, which 0.3.1 picked up from Articy.MDK 2.4.1 and articy already ships.]]>
+    <![CDATA[V0.3.3- New "Self-Test (read only)" command: exports this project, round-trips the file through JSON, and plans an import of it into the same project, which must come back with nothing to create, add or resolve. Nothing is applied. Writes a report to the temp folder.]]>
+    <![CDATA[V0.3.4- The self-test report names the plugin code that actually ran next to the installed version: articy keeps running an already-loaded plugin after an update is installed, until it restarts.]]>
+  </ReleaseNotes>
+	<Properties>
+		<!-- Is this plugin multi-user safe and properly checks claiming -->
+		<Property Name="MultiUser" Value="false" />
+
+		<!-- Can this plugin be used in single user projects -->
+		<Property Name="SingleUser" Value="true" />
+
+		<!-- Can this plugin be used in within API programs -->
+		<Property Name="API" Value="false" />
+	</Properties>
+</PluginManifest>
