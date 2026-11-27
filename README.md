@@ -65,3 +65,7 @@ Two more commands are hidden unless the environment variable `FIRECREST_ARTICY_D
 | --- | --- |
 | Dump Template Design (read only) | Writes every object under Template Design and Global Variables, with all of its raw properties, to a text file |
 | Self-Test (read only) | Exports the project, writes the file and reads it back, then plans an import of it into the same project. It passes when the file survives the round trip unchanged and every item plans as already matching |
+
+## License
+
+MIT, see [LICENSE](./LICENSE).
