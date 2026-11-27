@@ -15,7 +15,7 @@ Everything in the file is matched by technical name, never by object id, because
 
 ## Installation
 
-Download the latest `.mdk` from [`releases/`](./releases) and install it through articy:draft X's **Package Manager**, the usual way a plugin is installed (articy's [Packaging a plugin](https://www.articy.com/adxdevkit/html/packaging_a_plugin.htm) page covers it). The commands appear in the ribbon under **Firecrest Roost: Template Transfer**.
+Download the latest `.mdk` from the [Releases page](https://github.com/kurisu-n/Articy-Template-Transfer/releases/latest) (every earlier build is in [`releases/`](./releases)) and install it through articy:draft X's **Package Manager**, the usual way a plugin is installed (articy's [Packaging a plugin](https://www.articy.com/adxdevkit/html/packaging_a_plugin.htm) page covers it). The commands appear in the ribbon under **Firecrest Roost: Template Transfer**.
 
 ## Export
 
