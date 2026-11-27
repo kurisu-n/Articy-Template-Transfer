@@ -19,7 +19,7 @@
     <!-- Keep in step with PluginManifest.xml. articy reuses an already-loaded assembly with the same
          identity, so an update installed without a restart kept running the old code under the new
          manifest (0.1.0 -> 0.1.1, 2026-11-23). A distinct version at least makes that visible. -->
-    <Version>0.3.4</Version>
+    <Version>0.3.5</Version>
   </PropertyGroup>
 
   <ItemGroup>

@@ -2,7 +2,7 @@
 <PluginManifest Type="MacroPlugin" >
 	<Name>Kurisu.TemplateTransfer</Name>
 	<Title>Template Design Transfer</Title>
-	<Version>0.3.4</Version>
+	<Version>0.3.5</Version>
 	<MinimumArticyVersion>4.4</MinimumArticyVersion>
 	<Developer>Christos Nasioutzikis</Developer>
 	<Description>Copies Template Design (features, property definitions and object templates) from one articy:draft X project into another through a JSON file. Export in the source project, import in the target.</Description>
@@ -17,6 +17,7 @@
     <![CDATA[V0.3.2- Menu and icon. Commands now sit under "Firecrest Roost: Template Transfer" instead of "Kurisu > Template Transfer" (articy never merges submenus across plugins, so a shared root showed up once per plugin). The plugin uses the Firecrest Roost bird as its icon. The package no longer carries System.Drawing.Common, Microsoft.Win32.SystemEvents and System.Private.Windows.Core, which 0.3.1 picked up from Articy.MDK 2.4.1 and articy already ships.]]>
     <![CDATA[V0.3.3- New "Self-Test (read only)" command: exports this project, round-trips the file through JSON, and plans an import of it into the same project, which must come back with nothing to create, add or resolve. Nothing is applied. Writes a report to the temp folder.]]>
     <![CDATA[V0.3.4- The self-test report names the plugin code that actually ran next to the installed version: articy keeps running an already-loaded plugin after an update is installed, until it restarts.]]>
+    <![CDATA[V0.3.5- Maintainer commands hidden: Dump Template Design and the self-test now appear only when the environment variable FIRECREST_ARTICY_DEV is 1 or true for the user running articy (shared with the Voice-Over Tools plugin; articy needs a restart to see a change).]]>
   </ReleaseNotes>
 	<Properties>
 		<!-- Is this plugin multi-user safe and properly checks claiming -->

@@ -35,13 +35,6 @@ namespace Kurisu.TemplateTransfer
 
 			result.Add(new MacroCommandDescriptor
 			{
-				CaptionLid = MenuPrefix + "Dump Template Design (read only)",
-				ModifiesData = false,
-				Execute = DumpTemplateDesign
-			});
-
-			result.Add(new MacroCommandDescriptor
-			{
 				CaptionLid = MenuPrefix + "Export Template Design...",
 				ModifiesData = false,
 				Execute = ExportTemplateDesign
@@ -54,14 +47,39 @@ namespace Kurisu.TemplateTransfer
 				Execute = ImportTemplateDesign
 			});
 
-			result.Add(new MacroCommandDescriptor
+			// Maintainer commands, shown only when DevCommandsEnabled.
+			if (DevCommandsEnabled)
 			{
-				CaptionLid = MenuPrefix + "Self-Test (read only)",
-				ModifiesData = false,
-				Execute = RunTemplateSelfTest
-			});
+				result.Add(new MacroCommandDescriptor
+				{
+					CaptionLid = MenuPrefix + "Dump Template Design (read only)",
+					ModifiesData = false,
+					Execute = DumpTemplateDesign
+				});
+
+				result.Add(new MacroCommandDescriptor
+				{
+					CaptionLid = MenuPrefix + "Self-Test (read only)",
+					ModifiesData = false,
+					Execute = RunTemplateSelfTest
+				});
+			}
 
 			return result;
+		}
+
+		/// <summary>
+		/// Whether maintainer commands (the dump and the self-test) are shown. On when the environment
+		/// variable FIRECREST_ARTICY_DEV is "1" or "true" for the user running articy, the same switch the
+		/// Voice-Over Tools plugin reads. A change needs articy restarted to be seen.
+		/// </summary>
+		internal static bool DevCommandsEnabled
+		{
+			get
+			{
+				var value = System.Environment.GetEnvironmentVariable("FIRECREST_ARTICY_DEV");
+				return value == "1" || string.Equals(value, "true", System.StringComparison.OrdinalIgnoreCase);
+			}
 		}
 	}
 }
